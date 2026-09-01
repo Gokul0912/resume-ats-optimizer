@@ -1,0 +1,119 @@
+BEFORE SKILLS:
+AI Integration - OpenAI, RAG, MCP, Vector Databases
+
+AFTER SKILLS:
+AI Integration - OpenAI (ChatGPT API), RAG, MCP, Vector Databases
+Prompt Engineering
+
+GAP REPORT:
+{
+  "tailored_resume": {
+    "contact": {
+      "name": null,
+      "email": null,
+      "phone": null,
+      "location": null,
+      "links": []
+    },
+    "summary": null,
+    "skills": [
+      "AI Integration - OpenAI (ChatGPT API), RAG, MCP, Vector Databases",
+      "Prompt Engineering"
+    ],
+    "experience": [
+      {
+        "company": "Acme Labs",
+        "title": "AI Engineer",
+        "start": null,
+        "end": null,
+        "bullets": [
+          {
+            "id": "exp_prompt",
+            "text": "Designed prompt-based workflows for document drafting with reviewable source-grounded outputs and clear approval steps.",
+            "verb": null,
+            "has_metric": false
+          },
+          {
+            "id": "exp_rag",
+            "text": "Built RAG-based conversational assistants using OpenAI APIs and vector databases for internal knowledge retrieval.",
+            "verb": null,
+            "has_metric": false
+          },
+          {
+            "id": "exp_long",
+            "text": "Delivered a long integration bullet describing cross-functional AI workflow implementation, retrieval quality checks, API orchestration, and documented release validation across multiple internal user groups.",
+            "verb": null,
+            "has_metric": false
+          }
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Document Drafting Assistant",
+        "description": "Built an AI drafting workflow with retrieval, review, and export steps.",
+        "tech": [
+          "OpenAI",
+          "RAG",
+          "Vector Databases",
+          "Python"
+        ],
+        "bullets": [
+          {
+            "id": "proj_1",
+            "text": "Implemented a deliberately long project bullet to verify wrapped bullet lines align beneath the bullet text instead of starting flush left.",
+            "verb": null,
+            "has_metric": false
+          }
+        ]
+      },
+      {
+        "name": "Knowledge Search Assistant",
+        "description": "Created a conversational search UI for internal policies.",
+        "tech": [
+          "OpenAI",
+          "RAG",
+          "FastAPI"
+        ],
+        "bullets": [
+          {
+            "id": "proj_2",
+            "text": "Optimized retrieval prompts and answer formatting for support teams.",
+            "verb": null,
+            "has_metric": false
+          }
+        ]
+      }
+    ],
+    "education": [],
+    "certifications": []
+  },
+  "gap_report": [
+    {
+      "term": "ChatGPT",
+      "tier": 1,
+      "evidence": "AI Integration - OpenAI, RAG, MCP, Vector Databases",
+      "suggestion": null,
+      "added_to": [
+        "skills.0"
+      ]
+    },
+    {
+      "term": "Prompt Engineering",
+      "tier": 2,
+      "evidence": "AI Integration - OpenAI (ChatGPT API), RAG, MCP, Vector Databases; Designed prompt-based workflows for document drafting with reviewable source-grounded outputs and clear approval steps.; Built RAG-based conversational assistants using OpenAI APIs and vector databases for internal knowledge retrieval.",
+      "suggestion": null,
+      "added_to": [
+        "skills",
+        "exp_prompt"
+      ]
+    },
+    {
+      "term": "Bubble.io",
+      "tier": 3,
+      "evidence": null,
+      "suggestion": "Build a focused Bubble.io proof project using your existing AI Integration - OpenAI (ChatGPT API), RAG, MCP, Vector Databases, Prompt Engineering background; add one defensible result line, then re-run tailoring after the evidence exists.",
+      "added_to": []
+    }
+  ]
+}
