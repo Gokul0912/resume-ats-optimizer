@@ -1,49 +1,48 @@
 # Resume ATS Optimizer
 
-Self-hosted resume tailoring and ATS analysis tool based on the supplied blueprint.
+A self-hosted tool for tailoring a resume to a job description, checking it against ATS rules, and tracking applications. It runs locally, and resume data stays on your machine unless you turn on a remote LLM.
 
-## Current Implementation
+## Features
 
-- Pass 0: backend-first project scaffold, typed schemas, API shell, dependency list, test setup.
-- Pass 1: deterministic resume parser for text, PDF, and DOCX inputs with parse warnings.
-- Pass 2: deterministic job-description parser with keyword weighting and requirement classification.
-- Pass 3: local embedding-style matcher with exact keyword coverage and gap reporting.
-- Pass 4: ATS format rules engine with transparent pass/warning/fail checks.
-- Pass 5: transparent ATS score formula with weighted sub-scores and recommendations.
-- Pass 6: LLM client fallback chain with caching, explicit remote opt-in, and local Ollama support.
-- Pass 7: grounded rewrite suggestions with reviewable before/after diffs.
-- Pass 8: fabrication guardrail that flags unsupported new terms and metrics.
-- Pass 9: DOCX/PDF export engine with a final ATS self-check.
-- Pass 10: Next.js frontend workflow for parsing, scoring, reviewing, and exporting.
-- Pass 11: durable backend master resume bank with tagged bullets, metrics, reusable projects, and API-backed project library.
-- Pass 12: upgraded tailoring core with optional remote structured JD extraction, expanded skill taxonomy, alias normalization, stable embeddings, tag-aware matching, and optional local sentence-transformer support.
-- Pass 13: SQLite-backed application tracker CRM with status pipeline, keyword scores, follow-up dates, next actions, notes, summary metrics, and frontend tracker workflow.
-- Pass 14: follow-up reminder engine with automatic 8-day no-response flags, due follow-up API, grounded email draft generation, next-check scheduling, and tracker UI actions.
-- Pass 15: interview prep generator with JD-mapped behavioral and technical questions, STAR answer skeletons, resume-bank evidence grounding, evidence-gap warnings, and frontend prep workflow.
-- Pass 16: LinkedIn profile optimizer and networking outreach generator with target-title keyword focus, grounded resume evidence, no-referral fabrication, warnings, and frontend profile workflow.
-- Pass 17: multi-JD keyword gap analyzer and weekly job-search dashboard with application volume, response rate, interview conversion, days-to-response, follow-up count, and funnel diagnostics.
+**Resume and job analysis**
+- Parses resumes from text, PDF and DOCX, with warnings when something can't be read cleanly
+- Parses job descriptions, weights keywords and separates required from nice-to-have skills
+- Matches resume to job by exact keyword coverage and embeddings, with alias normalization (e.g. "JS" and "JavaScript") and a gap report
+- ATS format checks with clear pass / warning / fail results, and a weighted score with recommendations
 
-The default workflow avoids remote LLM calls. Parsing, keyword extraction, and scoring inputs are deterministic, cheap to test, and safe for private resume data. Remote JD extraction is opt-in from the UI/API and uses the configured LLM provider chain when enabled.
+**Rewriting**
+- Rewrite suggestions grounded in your own resume, shown as before/after diffs you approve
+- A guardrail that flags any new skill, number or claim that isn't backed by your resume
+- DOCX and PDF export, with a final ATS check on the exported file
+
+**Job search tools**
+- A master resume bank of tagged bullets, metrics and projects to reuse across applications
+- Application tracker (SQLite) with a status pipeline, follow-up dates and notes
+- Automatic follow-up reminders after 8 days without a response, with draft emails
+- Interview prep: questions mapped to the job description, STAR answer outlines and evidence gaps
+- LinkedIn profile suggestions and outreach drafts that don't invent referrals
+- A weekly dashboard: applications sent, response rate, interview conversion, days to response
+
+**LLM use is optional.** Parsing, keyword extraction and scoring are deterministic. Rewriting can use a local Ollama model or a remote provider, and remote calls only happen if you enable them.
+
+## Stack
+
+Python, FastAPI, Pydantic, SQLite, sentence-transformers (optional), Ollama, Next.js, Docker.
 
 ## Layout
 
 ```text
-backend/
-  app/
-    main.py
-    models/
-    services/
-    routers/
-data/
-  master_resume_bank.json  # created locally after first import/save
-  application_tracker.sqlite3  # created locally after first tracked application
+backend/app/
+  main.py
+  models/
+  services/
+  routers/
+frontend/
+data/            created on first run (resume bank, tracker database)
 tests/
-requirements.txt
-pyproject.toml
-docker-compose.yml
 ```
 
-## Local Setup
+## Running it
 
 ```powershell
 py -m venv .venv
@@ -53,4 +52,10 @@ pytest
 uvicorn backend.app.main:app --reload
 ```
 
-If `python` is not on PATH, use the Python executable bundled with Codex or install Python 3.11+.
+Or with Docker:
+
+```powershell
+docker compose up
+```
+
+Copy `.env.example` to `.env` to configure an LLM provider. Requires Python 3.11+.
