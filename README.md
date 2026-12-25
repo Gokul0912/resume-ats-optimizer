@@ -59,3 +59,7 @@ docker compose up
 ```
 
 Copy `.env.example` to `.env` to configure an LLM provider. Requires Python 3.11+.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
